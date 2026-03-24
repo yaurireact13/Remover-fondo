@@ -219,6 +219,107 @@ input[type=text]:focus{border-color:var(--accent);}
 /* TOAST */
 .toast{position:fixed;bottom:28px;right:22px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius2);padding:11px 15px;font-size:12px;font-weight:700;color:var(--text);z-index:1000;display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateX(130%);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
 .toast.show{transform:translateX(0);}
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .sidebar { width: 220px; }
+  .right-panel, .layers-right { width: 185px; }
+  .layers-left { width: 220px; }
+}
+
+@media (max-width: 900px) {
+  .sidebar, .layers-left { width: 200px; }
+  .right-panel, .layers-right { width: 170px; }
+}
+
+@media (max-width: 768px) {
+  body { height: auto; overflow-y: auto; overflow-x: hidden; }
+  .app-body { height: auto; overflow: visible; display: block; }
+  
+  .tab-view.active { display: block; }
+  
+  #tab-removebg > div, .layers-layout {
+    flex-direction: column !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .sidebar, .right-panel, .layers-left, .layers-right {
+    width: 100% !important;
+    height: auto !important;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    max-height: none;
+    overflow: visible;
+  }
+
+  .canvas-center, .layers-center {
+    order: -1;
+    min-height: 450px;
+    height: 70vh;
+    border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+
+  header {
+    height: auto;
+    flex-direction: column;
+    padding: 12px;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .hsep, .header-spacer { display: none; }
+  
+  .header-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+  }
+
+  .logo { font-size: 20px; }
+
+  .compare-wrap, #previewCanvas {
+    max-width: 94%;
+    max-height: 90%;
+  }
+
+  .canvas-toolbar {
+    bottom: 10px;
+    padding: 3px 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions .btn {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+  
+  .btn span { margin-right: 2px; }
+
+  .logo { font-size: 18px; }
+
+  .htab {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+  
+  .canvas-center, .layers-center {
+    min-height: 350px;
+    height: 60vh;
+  }
+}
 </style>
 </head>
 <body>
